@@ -15,7 +15,7 @@
 
 *Due Time: 11:59 PM, Tuesday, September 16, 2025
 
-*Time of Last Modification: 9:15 AM, Monday, September 15, 2025
+*Time of Last Modification: 9:56 PM, Monday, September 15, 2025
 
 *Description: This program reads in a file of test cases and outputs 
 whether the test cases are valid or not. It uses a stack to check if the
@@ -37,7 +37,9 @@ int main() {
         // read in the size of the test case if 0, break
         int size;
         fin >> size;
-        if (size == 0) break;
+        if (size == 0){
+            break;
+        }
 
         while (true) {
             // Read in the test case and initalize the testcase vector
@@ -76,6 +78,7 @@ int main() {
             // output to lab1out.txt
             fout << (correctOrder ? "Yes" : "No") << endl;
         }
+        fout << endl; 
     }
 }
 
@@ -89,5 +92,7 @@ No
 No
 Yes
 Yes
+
+
 
 */
