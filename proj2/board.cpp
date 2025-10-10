@@ -1,3 +1,32 @@
+/**
+
+*File Name: Begin with "assign" and then the assignment number, for example, proj1.cpp, or proj1.h. You must have the extension .cpp or .h
+
+*Academic Integrity Statement: I certify that, while others may have assisted me in brain storming, debugging and validating this program, the program itself is my own work.
+I understand that submitting code which is the work of other individuals is a violation of the course Academic Integrity Policy and may result in a zero credit for the assignment, or course failure and a report to the Academic Dishonesty Board.
+I also understand that if I knowingly give my original work to another individual that it could also result in a zero credit for the assignment, or course failure and a report to the Academic Dishonesty Board. 
+See Academic Integrity Procedural GuidelinesLinks to an external site. at:  https://psbehrend.psu.edu/intranet/faculty-resources/academic-integrity/academic-integrity-procedural-guidelinesLinks to an external site.
+
+*Assisted by and Assisted line numbers:
+
+
+*Your Name: Jack Sangl
+
+*Your PSU user ID:  jms11428
+
+*Course title CMPSC 465 Fall 2025
+
+*Due Time: 11:59 PM, Thursday, October 9, 2025
+
+*Time of Last Modification: 9:00 PM, Thursday, October 9, 2025
+
+*Description: This program captures all regions surronded by X's if the space is an O. If the space is an X it stays the same.
+Logic is that any space not connected to the edge is surronded. Uses depth first search using recursion. Was originally going to 
+use onordered maps to check if previsted space, but i kept getting stack overflow errors.
+
+how to run. use `g++ board.cpp` then `./a.out`
+*/
+
 #include <iostream>
 #include <vector>
 #include <algorithm>
@@ -84,102 +113,147 @@ void dfs(int i, int j, vector<vector<char>>& board) {
 
 # ===== TEST CASES =====
 
-# Test Case 1
 2
-X X
-X O
+XX
+XO
 
-# Test Case 2
 3
-X X X
-X O X
-X X X
+XXX
+XOX
+XXX
 
-# Test Case 3
 4
-O X X X
-X O O X
-X O X X
-X X X X
+OXXX
+XOOX
+XOXO
+XXXX
 
-# Test Case 4
 4
-X X X X
-X O O X
-X X O X
-X O X X
+XXXX
+XOOX
+XXOX
+XOXO
 
-# Test Case 5
 5
-X O X X X
-X O O X X
-X X O X X
-X X O O X
-X X X X X
+XOXXX
+XOOXX
+XXOXX
+XXOOX
+XXXXX
 
-# Test Case 6
 5
-X X X X X
-X O O O X
-X O X O X
-X O O O X
-X X X X X
+XXXXX
+XOOOX
+XOXOX
+XOOOX
+XXXXX
 
-# Test Case 7
 6
-X X X X X O
-X O X O O X
-X X O O O X
-X X X O X X
-X O X X O O
-X X X X X X
+XXXXXO
+XOXOOX
+XXOOOX
+XXXOXX
+XOXXOO
+XXXXXX
 
-# Test Case 8
 6
-O O O O O O
-O X X X X O
-O X O O X O
-O X X X X O
-O O O O O O
-O O O O O O
+OOOOOO
+OXXXXO
+OXOOXO
+OXXXXO
+OOOOOO
+OOOOOO
 
-# Test Case 9
 7
-X X X X X X X
-X O O X O O X
-X X X X O X X
-X O O O O O X
-X X X X X X X
-O O O X O O O
-X X X X X X X
+XXXXXXX
+XOOXOOX
+XXXXOXX
+XOOOOOX
+XXXXXXX
+OOOXOOO
+XXXXXXX
 
-# Test Case 10
 8
-X X X X X X X X
-X O O O O O O X
-X O X X X X O X
-X O X O O X O X
-X O X O X X O X
-X O O O O O O X
-X X X X X X X X
-X O O O O O O X
+XXXXXXXX
+XOOOOOOX
+XOXXXXOX
+XOXOOXOX
+XOXOXXOX
+XOOOOOOX
+XXXXXXXX
+XOOOOOOX
 
+========
+Output
+========
+
+XX
+XO
+
+
+XXX
+XXX
+XXX
+
+
+OXXX
+XXXX
+XXXO
+XXXX
+
+
+XXXX
+XXXX
+XXXX
+XOXO
+
+
+XOXXX
+XOOXX
+XXOXX
+XXOOX
+XXXXX
+
+
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+
+
+XXXXXO
+XXXXXX
+XXXXXX
+XXXXXX
+XXXXOO
+XXXXXX
+
+
+OOOOOO
+OXXXXO
+OXXXXO
+OXXXXO
+OOOOOO
+OOOOOO
+
+
+XXXXXXX
+XXXXXXX
+XXXXXXX
+XXXXXXX
+XXXXXXX
+OOOXOOO
+XXXXXXX
+
+
+XXXXXXXX
+XXXXXXXX
+XXXXXXXX
+XXXXXXXX
+XXXXXXXX
+XXXXXXXX
+XXXXXXXX
+XOOOOOOX
 */
 
-/*
-old  if (i < 0 || j < 0 || i >= board.size() || j >= board[i].size()) return false;
-
-    if (i == 0 || j == 0 || i == board.size() - 1 || j == board[i].size() - 1) {
-        if( board[i][j] == 'X') visited[space] = true; 
-        else visited[space] = false;
-        return visited[space];
-    }
-    else if (board[i][j] == 'X') return true;
-    if (dfs(i-1, j, board, visited) || dfs(i+1, j, board, visited) || dfs(i, j+1, board, visited) || dfs(i, j-1, board, visited)) {
-        board[i][j] = 'X';
-        visited[space] = true;
-        return visited[space];
-    }
-    return false;
-
-*/
